@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://statio.click/schemas/collect-request.schema.json",
+  "title": "Statio /api/collect request",
+  "description": "Pageview ingest from pixel.js. Unauthenticated, CSRF-exempt, rate-limited per masked IP.",
+  "type": "object",
+  "required": ["site_guid", "kind"],
+  "properties": {
+    "site_guid": {
+      "type": "string",
+      "pattern": "^st_[A-Za-z0-9_-]{8,32}$",
+      "description": "Public site identifier."
+    },
+    "kind": {
+      "const": "pageview"
+    },
+    "visitor_token": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "UUID from localStorage['statio-v']."
+    },
+    "session_token": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "UUID from JSON.parse(localStorage['statio-s']).token."
+    },
+    "url": { "type": "string", "format": "uri", "maxLength": 2048 },
+    "path": { "type": "string", "maxLength": 2048 },
+    "query": { "type": "string", "maxLength": 2048 },
+    "title": { "type": "string", "maxLength": 512 },
+    "referrer": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "maxLength": 2048 }
+      ]
+    },
+    "screen_width": { "type": "integer", "minimum": 0, "maximum": 16384 },
+    "screen_height": { "type": "integer", "minimum": 0, "maximum": 16384 },
+    "viewport_width": { "anyOf": [{ "type": "null" }, { "type": "integer", "minimum": 0 }] },
+    "viewport_height": { "anyOf": [{ "type": "null" }, { "type": "integer", "minimum": 0 }] },
+    "timezone": { "anyOf": [{ "type": "null" }, { "type": "string", "maxLength": 64 }] },
+    "language": { "anyOf": [{ "type": "null" }, { "type": "string", "maxLength": 35 }] },
+    "ts": { "type": "integer", "description": "Clock of the browser, ms. Not used." },
+    "bot_signals": {
+      "type": "object",
+      "description": "Aggregated bot-detection hints (no raw fingerprint values).",
+      "additionalProperties": {
+        "type": ["boolean", "string", "number"]
+      }
+    }
+  },
+  "additionalProperties": false
+}

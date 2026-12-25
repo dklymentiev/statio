@@ -1,0 +1,3 @@
+# Pages that search engines must not show say noindex themselves, and a robot has to be let in to read that.
+User-agent: *
+Disallow: /api/

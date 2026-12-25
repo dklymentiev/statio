@@ -1,0 +1,31 @@
+{
+    "name": "statio/statio",
+    "description": "Self-hosted web analytics that tells people from bots",
+    "type": "project",
+    "license": "AGPL-3.0-only",
+    "require": {
+        "php": "^8.3",
+        "ext-pdo": "*",
+        "ext-pdo_pgsql": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "maxmind-db/reader": "^1.13"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Statio\\": "core/",
+            "Statio\\Server\\": "server/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Statio\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit --colors=always"
+    }
+}

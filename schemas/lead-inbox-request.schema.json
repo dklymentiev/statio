@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://statio.click/schemas/lead-inbox-request.schema.json",
+  "title": "Statio /api/leads/inbox request (Bearer external path)",
+  "description": "Agnostic webhook for external lead sources (Tally, Crisp, n8n, Telegram bots). Bearer auth — Authorization: Bearer <site api_secret>. See docs/lead-inbox.md.",
+  "type": "object",
+  "required": ["source"],
+  "properties": {
+    "source": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 64,
+      "description": "Free label, shown in Leads (e.g. support_chat, tally_pricing_form, telegram_bot)."
+    },
+    "name": { "type": "string", "maxLength": 200 },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 254
+    },
+    "phone": { "type": "string", "maxLength": 32 },
+    "message": { "type": "string", "maxLength": 4000 },
+    "external_id": {
+      "type": "string",
+      "maxLength": 255,
+      "description": "Source's own primary key for the lead. Used for idempotency on (site_id, external_source, external_id). Without it every retry creates a new lead."
+    },
+    "external_source": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 64,
+      "description": "Origin system identifier. Defaults to `source` if omitted. Disambiguates two systems that happen to use the same external_id numbering."
+    },
+    "session_token": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Optional. Joins lead to a Statio session for full UTM / referrer / landing / keyword attribution. Pixel stores token in localStorage['statio-s'] as JSON {token,ts}."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Free JSONB context (e.g. {chat_id: 9173, agent: 'bot'})."
+    },
+    "site": {
+      "type": "string",
+      "description": "Optional. If present, must match the bearer's site, otherwise 403 site mismatch."
+    }
+  },
+  "anyOf": [
+    { "required": ["email"] },
+    { "required": ["phone"] }
+  ],
+  "additionalProperties": false
+}

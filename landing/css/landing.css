@@ -1,0 +1,230 @@
+/*
+ * The shapes of the landing and the login. Colours come from the themes of the admin
+ * (dashboard/app/kit/tokens.css): a theme is changed there, for every page at once.
+ */
+:root {
+  --l-bg: var(--sn-bg);
+  --l-bg-panel: var(--sn-surface);
+  --l-border: var(--sn-rule);
+  --l-border-strong: color-mix(in srgb, var(--sn-ink) 22%, transparent);
+
+  --l-text: var(--sn-ink);
+  --l-text-soft: var(--sn-ink-2);
+  --l-text-mute: var(--sn-ink-mute);
+  --l-text-dim: var(--sn-ink-mute);
+  --l-text-faint: var(--sn-ink-mute);
+
+  --l-accent: var(--sn-work);
+  --l-accent-soft: color-mix(in srgb, var(--sn-work) 8%, transparent);
+  --l-accent-border: color-mix(in srgb, var(--sn-work) 22%, transparent);
+  --l-accent-glow: color-mix(in srgb, var(--sn-work) 20%, transparent);
+
+  --l-viz-1: var(--sn-data);
+  --l-viz-2: var(--sn-data-2);
+  --l-viz-3: var(--sn-data-apart);
+  --l-viz-4: var(--sn-data-rest);
+  --l-viz-track: var(--sn-inset);
+  --l-success: var(--sn-on);
+
+  --l-shadow-card: var(--sn-shadow);
+  --l-font-sans: var(--sn-font);
+  --l-font-mono: var(--sn-mono);
+}
+
+/* ---------- base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  background: var(--l-bg);
+  color: var(--l-text);
+  font-family: var(--l-font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color .2s ease, color .2s ease;
+}
+body { min-height: 100vh; }
+code { font-family: var(--l-font-mono); }
+
+/* ---------- nav ---------- */
+.l-nav {
+  padding: 28px 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1440px; margin: 0 auto;
+}
+.l-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 16px; font-weight: 600; letter-spacing: -0.4px;
+  color: var(--l-text); text-decoration: none;
+}
+.l-logo-mark { width: 22px; height: 22px; display: block; flex-shrink: 0; }
+.l-logo-mark .lm-seg-0 { stroke: var(--l-accent); }
+.l-logo-mark .lm-seg-1 { stroke: var(--l-text); opacity: 0.85; }
+.l-logo-mark .lm-seg-2 { stroke: var(--l-text); opacity: 0.55; }
+.l-logo-mark .lm-seg-3 { stroke: var(--l-text); opacity: 0.30; }
+
+.l-nav-links { display: flex; gap: 36px; align-items: center; }
+.l-nav-links a {
+  color: var(--l-text-soft); text-decoration: none;
+  font-size: 14px; font-weight: 500; letter-spacing: -0.1px;
+}
+.l-nav-links a:hover { color: var(--l-text); }
+
+.l-nav-cta { display: flex; gap: 10px; align-items: center; }
+
+.l-btn-primary {
+  font-size: 14px;
+  background: var(--sn-send); color: var(--sn-on-send);
+  padding: 10px 18px; border-radius: 8px;
+  text-decoration: none; font-weight: 500; letter-spacing: -0.1px;
+  display: inline-block;
+  transition: transform .15s ease, opacity .2s;
+}
+.l-btn-primary:hover { opacity: .92; transform: translateY(-1px); }
+
+.l-theme {
+  background: transparent;
+  border: 1px solid var(--l-border);
+  color: var(--l-text-soft);
+  font: 500 14px var(--l-font-sans);
+  height: 38px; padding: 0 8px; border-radius: 8px;
+  cursor: pointer;
+}
+.l-theme:hover { border-color: var(--l-border-strong); color: var(--l-text); }
+.l-theme option { background: var(--sn-surface); color: var(--sn-ink); }
+
+/* ---------- auth pages (login / signup) ----------
+ * Auth is a brand touchpoint, not a product surface, so it wears the
+ * landing chrome (nav + footer) and uses the landing palette. The card
+ * is centered in a minimum-height container so the form sits on the
+ * visual midline of the viewport regardless of screen size. */
+.l-auth-wrap {
+  max-width: 1440px; margin: 0 auto;
+  padding: 64px 56px 96px;
+  display: flex; justify-content: center;
+  min-height: calc(100vh - 200px);
+  align-items: center;
+}
+.l-auth-card {
+  width: 100%; max-width: 420px;
+  background: var(--l-bg-panel);
+  border: 1px solid var(--l-border);
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: var(--l-shadow-card);
+}
+.l-auth-card h1 {
+  font-size: 26px; font-weight: 500; letter-spacing: -0.8px;
+  color: var(--l-text); margin-bottom: 8px;
+}
+.l-auth-card .l-auth-sub {
+  font-size: 14px; color: var(--l-text-mute);
+  line-height: 1.55; margin-bottom: 24px;
+}
+.l-auth-label {
+  display: block; font-size: 11px; font-weight: 600;
+  color: var(--l-text-dim);
+  letter-spacing: 1.3px; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.l-auth-input {
+  width: 100%; padding: 12px 14px;
+  font-family: var(--l-font-sans); font-size: 14px;
+  color: var(--l-text);
+  background: var(--l-bg);
+  border: 1px solid var(--l-border-strong);
+  border-radius: 10px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.l-auth-input:focus {
+  outline: none;
+  border-color: var(--l-accent);
+  box-shadow: 0 0 0 3px var(--l-accent-soft);
+}
+.l-auth-submit {
+  width: 100%; margin-top: 20px;
+  padding: 13px 18px; font: 500 14px var(--l-font-sans);
+  letter-spacing: -0.1px;
+  background: var(--sn-send); color: var(--sn-on-send);
+  border: none; border-radius: 10px;
+  cursor: pointer;
+  transition: background .15s ease, transform .15s ease;
+}
+.l-auth-submit:hover { opacity: .92; transform: translateY(-1px); }
+.l-auth-notice {
+  padding: 12px 14px; border-radius: 10px;
+  font-size: 13px; line-height: 1.45;
+  margin-bottom: 20px;
+}
+.l-auth-notice-error {
+  background: color-mix(in srgb, var(--sn-danger) 8%, transparent);
+  color: var(--sn-danger);
+  border: 1px solid color-mix(in srgb, var(--sn-danger) 25%, transparent);
+}
+.l-auth-foot {
+  margin-top: 24px; text-align: center;
+  font-size: 12px; color: var(--l-text-dim);
+}
+.l-auth-foot a { color: var(--l-text-soft); text-decoration: underline; }
+.l-auth-foot a:hover { color: var(--l-text); }
+
+/* ---------- scroll-reveal ---------- */
+/* IntersectionObserver toggles .l-reveal + .visible on elements as they
+ * scroll into view. We intentionally ship only one variant (gentle 24px
+ * rise + fade, 800ms, standard ease). Staggering inside containers is
+ * done via nth-child delays below -- no per-element data attributes,
+ * keeping the markup clean. */
+.l-reveal {
+  opacity: 0;
+  /* Compose with any per-element `--l-rot` so hero cards keep their
+   * tilt during and after the reveal animation. Elements without
+   * `--l-rot` fall back to 0deg (no visible rotation). */
+  transform: translateY(24px) rotate(var(--l-rot, 0deg));
+  transition: opacity .8s cubic-bezier(.4, 0, .2, 1),
+              transform .8s cubic-bezier(.4, 0, .2, 1);
+  will-change: opacity, transform;
+}
+.l-reveal.visible {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--l-rot, 0deg));
+}
+
+/* Honour user preference -- disable all motion if the OS asks. */
+@media (prefers-reduced-motion: reduce) {
+  .l-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- footer ---------- */
+.l-footer {
+  max-width: 1440px; margin: 40px auto 0;
+  padding: 32px 56px 48px;
+  display: flex; justify-content: space-between; gap: 16px;
+  font-size: 12px; color: var(--l-text-dim);
+  border-top: 1px solid var(--l-border);
+}
+.l-footer a { color: var(--l-text-soft); text-decoration: none; }
+.l-footer a:hover { color: var(--l-text); }
+.l-footer-links a + a { margin-left: 16px; }
+
+/* ---------- responsive ----------
+ * Three breakpoints:
+ *   1100 -- tablet: mosaic needs ~1100 to not cramp; below that drop
+ *           the whole right column and let the hero text breathe.
+ *    720 -- phone (landscape): stack feature strip to 1 column, trim
+ *           h1 and padding, hide nav links (keep Log in + theme toggle).
+ *    420 -- small phone: further size adjustments, compress nav-cta,
+ *           footer stacks vertically.
+ */
+@media (max-width: 1100px) {
+  .l-nav { padding: 20px 32px; }
+}
+@media (max-width: 720px) {
+  .l-nav { padding: 16px 20px; }
+  .l-nav-links { display: none; }
+  .l-footer { flex-direction: column; gap: 12px; padding: 24px 20px 32px; }
+}
+@media (max-width: 420px) {
+  .l-nav-cta .l-btn-primary { padding: 8px 12px; font-size: 13px; }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://statio.click/schemas/event-request.schema.json",
+  "title": "Statio /api/event request",
+  "description": "Custom event ingest from pixel.js. Unauthenticated, CSRF-exempt, rate-limited per masked IP.",
+  "type": "object",
+  "required": [
+    "site_guid",
+    "session_token",
+    "event_type"
+  ],
+  "properties": {
+    "site_guid": {
+      "type": "string",
+      "pattern": "^st_[A-Za-z0-9_-]{8,32}$"
+    },
+    "session_token": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "The visit the event belongs to: JSON.parse(localStorage['statio-s']).token."
+    },
+    "kind": {
+      "const": "event"
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "e.g. click, form_submit, purchase, add_to_cart, phone_click."
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Free context. value, label, category and action get columns of their own; keys that name a person are dropped.",
+      "additionalProperties": true
+    },
+    "visitor_token": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Sent by the pixel with everything; not used here."
+    },
+    "ts": {
+      "type": "integer",
+      "description": "Clock of the browser, ms. Not used."
+    }
+  },
+  "additionalProperties": false
+}

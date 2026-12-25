@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04 # Playwright names the systems it supports
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the image
+        run: docker build -t statio:latest .
+      - name: Lint
+        run: make lint
+      - name: Unit and integration tests
+        run: tests/run.sh
+      - name: Routes and API reference agree
+        run: bash scripts/spec-crosscheck.sh
+
+  browser:
+    runs-on: ubuntu-24.04 # Playwright names the systems it supports
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the image
+        run: docker build -t statio:latest .
+      - name: Install Playwright
+        working-directory: tests/e2e
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: The pixel and the sales chain, in a real browser
+        run: |
+          docker run --rm -u "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp -v "$PWD":/work -w /work --entrypoint composer statio:latest install --no-interaction
+          tests/e2e/run.sh

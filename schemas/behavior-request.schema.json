@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://statio.click/schemas/behavior-request.schema.json",
+  "title": "Statio /api/behavior request",
+  "description": "Totals of what was done on one page, from pixel.js. Never what was typed or where the mouse went. Unauthenticated, CSRF-exempt.",
+  "type": "object",
+  "required": [
+    "site_guid",
+    "session_token"
+  ],
+  "properties": {
+    "site_guid": {
+      "type": "string",
+      "pattern": "^st_[A-Za-z0-9_-]{8,32}$"
+    },
+    "kind": {
+      "const": "behavior"
+    },
+    "session_token": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "visitor_token": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Sent by the pixel with everything; not used here."
+    },
+    "ts": {
+      "type": "integer",
+      "description": "Clock of the browser, ms. Not used."
+    },
+    "page_key": {
+      "type": "string",
+      "pattern": "^[\\w-]{1,64}$",
+      "description": "Names one page load: a later beacon with the same key updates its row."
+    },
+    "scroll_depth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Deepest scroll, percent of the page."
+    },
+    "scroll_direction_changes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647,
+      "description": "Times the scroll turned back."
+    },
+    "mouse_distance_px": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "mouse_direction_changes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "mouse_straight_line_ratio": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      ],
+      "description": "Percent of the moves in a straight line."
+    },
+    "clicks": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "keystrokes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647,
+      "description": "How many, never which."
+    },
+    "touches": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "synthetic_events": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647,
+      "description": "Clicks and keys made by a program."
+    },
+    "active_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647,
+      "description": "Time with something being done."
+    },
+    "time_on_page_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647,
+      "description": "Time in view."
+    },
+    "load_ms": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      ],
+      "description": "Time the page took to load."
+    },
+    "time_to_first_move_ms": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      ],
+      "description": "Until the first move of the mouse."
+    },
+    "time_to_first_click_ms": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      ],
+      "description": "Until the first click."
+    },
+    "time_to_first_scroll_ms": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      ],
+      "description": "Until the first scroll."
+    }
+  },
+  "additionalProperties": false
+}

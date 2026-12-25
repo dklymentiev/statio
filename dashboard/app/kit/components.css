@@ -1,0 +1,131 @@
+/* =====================================================================
+   Statio UI: Components  v0.1
+   Shared UI primitives, token-driven, theme-aware. Requires tokens.css.
+   Class names prefixed .sn-* to coexist with a service's own CSS.
+   ===================================================================== */
+
+@layer components {
+
+  /* ---- the edge: the only color, a thin gradient border ---- */
+  .sn-edge{ position:relative }
+  .sn-edge::before{
+    content:""; position:absolute; inset:0; border-radius:inherit; padding:1px;
+    background:var(--sn-edge-soft);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;
+  }
+
+  /* ---- buttons ---- */
+  .sn-btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; font:600 13.5px/1 var(--sn-font);
+    color:var(--sn-ink); border:none; border-radius:var(--sn-r-sm); padding:11px 18px; cursor:pointer;   /* one button corner, every screen */
+    transition:transform var(--sn-t-fast), background var(--sn-t-fast) }
+  .sn-btn:hover{ transform:translateY(-1px) }
+  .sn-btn--primary{ background:var(--sn-send); color:var(--sn-on-send) }       /* solid ink/graphite */
+  .sn-btn--ghost{ background:transparent; color:var(--sn-ink); border:1px solid var(--sn-rule) }
+  .sn-send{ width:38px; height:38px; border-radius:var(--sn-r-sm); background:var(--sn-send); color:var(--sn-on-send);
+    font-size:17px; display:grid; place-items:center; border:none; cursor:pointer }
+
+  /* ---- input ---- */
+  .sn-field{ display:flex; align-items:center; gap:8px; border:1px solid var(--sn-rule); border-radius:var(--sn-r-lg);
+    background:var(--sn-surface); padding:6px 6px 6px 14px }
+  .sn-field:focus-within{ border-color:var(--sn-ink-faint) }
+  /* 5px above and below: a field is about 40px tall, as the panel fields are */
+  .sn-field input, .sn-field textarea{ flex:1; background:none; border:none; outline:none; color:var(--sn-ink); font:400 14px var(--sn-font); padding:5px 0 }
+  .sn-field textarea{ resize:vertical; min-height:72px; padding:6px 0; line-height:1.5 }
+  .sn-field input::placeholder, .sn-field textarea::placeholder{ color:var(--sn-ink-faint) }
+  /* a choice from a list inside a field: no system-white box, a chevron of the
+     ink colour; the open list follows the theme through color-scheme */
+  .sn-field select{ flex:1; appearance:none; -webkit-appearance:none; background:transparent; border:none; outline:none;
+    color:var(--sn-ink); font:400 14px var(--sn-font); padding:6px 22px 6px 0; cursor:pointer; color-scheme:light;
+    background-image:linear-gradient(45deg, transparent 50%, var(--sn-ink-mute) 50%), linear-gradient(135deg, var(--sn-ink-mute) 50%, transparent 50%);
+    background-position:calc(100% - 9px) 50%, calc(100% - 4px) 50%; background-size:5px 5px; background-repeat:no-repeat }
+  [data-theme="dark"] .sn-field select{ color-scheme:dark }
+  .sn-field select option{ background:var(--sn-surface); color:var(--sn-ink) }
+
+  /* ---- segmented control ---- */
+  .sn-seg{ display:inline-flex; gap:3px; padding:4px; background:var(--sn-inset);
+    border:1px solid var(--sn-rule); border-radius:var(--sn-r-md) }
+  .sn-seg button{ font:500 12.5px var(--sn-font); color:var(--sn-ink-mute); border:none; background:transparent;
+    border-radius:var(--sn-r-sm); padding:6px 13px; cursor:pointer }
+  .sn-seg button.is-on{ background:var(--sn-surface); color:var(--sn-ink); box-shadow:var(--sn-shadow-s) }
+
+  /* ---- switch: a real checkbox that looks like a toggle ----
+     <label class="sn-switch"><input type="checkbox" role="switch"> Label</label>
+     Unlike .sn-tgl it is a form field: keyboard, screen readers and :checked work. */
+  .sn-switch{ display:inline-flex; align-items:center; gap:10px; cursor:pointer; font:400 14px var(--sn-font); color:var(--sn-ink-2) }
+  .sn-switch input{ appearance:none; -webkit-appearance:none; margin:0; flex:0 0 auto; width:38px; height:22px;
+    border-radius:var(--sn-r-pill); background:var(--sn-rule); border:1px solid var(--sn-rule); position:relative; cursor:pointer;
+    transition:background var(--sn-t-fast), border-color var(--sn-t-fast) }
+  .sn-switch input::after{ content:""; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%;
+    background:var(--sn-surface); box-shadow:var(--sn-shadow-s); transition:left var(--sn-t-fast) var(--sn-ease-out) }
+  .sn-switch input:checked{ background:var(--sn-send); border-color:var(--sn-send) }
+  .sn-switch input:checked::after{ left:18px; background:var(--sn-on-send) }
+  .sn-switch input:focus-visible{ outline:2px solid var(--sn-ink-mute); outline-offset:2px }
+  .sn-switch input:disabled{ opacity:.4; cursor:default }
+  .sn-dot{ display:inline-block; width:8px; height:8px; border-radius:var(--sn-r-xs); background:var(--sn-ink-faint) }
+
+  /* ---- sidebar nav item ---- */
+  .sn-nav-it{ display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:var(--sn-r-sm);
+    color:var(--sn-ink-mute); font:400 13.5px var(--sn-font); cursor:pointer; transition:background var(--sn-t-fast) }
+  .sn-nav-it:hover{ background:var(--sn-surface); color:var(--sn-ink-2) }
+  .sn-nav-it.is-on{ background:var(--sn-surface); color:var(--sn-ink); box-shadow:var(--sn-shadow-s) }
+  button.sn-nav-it{ width:100%; border:0; background:none; text-align:left }
+
+  /* destructive actions only (Delete), as the last button of a confirm */
+  .sn-btn--danger{ background:var(--sn-danger); color:#fff }
+
+  /* ---- dialog: a question that must be answered, in the middle of the screen
+     (a native <dialog> opened with showModal; margin:auto centres it past a page's
+     reset). */
+  .sn-dialog{ margin:auto; width:min(400px, calc(100vw - 32px)); padding:24px 24px 20px; border:1px solid var(--sn-rule); border-radius:var(--sn-r-xl);
+    background:var(--sn-surface); color:var(--sn-ink-2); box-shadow:var(--sn-shadow) }
+  .sn-dialog::backdrop{ background:rgba(0,0,0,.45) }
+  .sn-dialog__q{ font:650 17px/1.3 var(--sn-font); color:var(--sn-ink); letter-spacing:-.01em; margin:0 }
+  .sn-dialog__note{ font:400 14px/1.5 var(--sn-font); color:var(--sn-ink-mute); margin:8px 0 0 }
+  .sn-dialog__row{ display:flex; justify-content:flex-end; gap:8px; margin-top:24px }
+
+  /* ---- page grammar: every screen of a service is built from these ----
+     A page is a large title and one column of one width; a section is a plain
+     title over a grouped list; a row is one thing with one line under it; a
+     section with nothing in it is one sentence, never a skeleton. One font,
+     three sizes (28 title, 15 body, 13 secondary), no mono, no capitals. */
+  .sn-page{ max-width:880px; margin:0 auto; padding:32px 24px 64px }
+  .sn-page--wide{ max-width:var(--sn-content-max-wide) }
+  .sn-section{ margin-top:32px }
+  .sn-section__title{ display:flex; align-items:baseline; gap:8px; font:600 15px/1.3 var(--sn-font); color:var(--sn-ink); margin:0 4px 10px }
+  .sn-section__title small{ font-weight:400; color:var(--sn-ink-mute) }
+  .sn-section__title a, .sn-section__title button{ margin-left:auto; font:400 13px var(--sn-font); color:var(--sn-ink-mute); background:none; border:0; cursor:pointer }
+  .sn-section__title a:hover, .sn-section__title button:hover{ color:var(--sn-ink) }
+  .sn-group{ background:var(--sn-surface); border-radius:var(--sn-r-lg); box-shadow:var(--sn-shadow-s); overflow:hidden }
+  .sn-row{ display:flex; align-items:center; gap:12px; min-height:56px; padding:10px 16px; color:inherit; text-align:left; width:100%;
+    background:none; border:0; font:inherit }
+  .sn-row + .sn-row{ box-shadow:inset 0 1px 0 var(--sn-rule-2) }
+  a.sn-row, button.sn-row, label.sn-row{ cursor:pointer }
+  a.sn-row:hover, button.sn-row:hover{ background:var(--sn-surface-2) }
+  .sn-row__main{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px }
+  .sn-row__title{ font:500 15px/1.35 var(--sn-font); color:var(--sn-ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .sn-row__sub{ font:400 13px/1.4 var(--sn-font); color:var(--sn-ink-mute); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  .sn-row__sub--wrap{ white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical }
+  .sn-row__meta{ flex:0 0 auto; font:400 13px var(--sn-font); color:var(--sn-ink-mute); font-variant-numeric:tabular-nums }
+  .sn-row__chev{ flex:0 0 auto; width:8px; height:8px; border-right:1.5px solid var(--sn-ink-faint); border-top:1.5px solid var(--sn-ink-faint); transform:rotate(45deg); margin-left:2px }
+  .sn-row__icon{ flex:0 0 auto; width:32px; height:32px; border-radius:var(--sn-r-sm); display:grid; place-items:center; background:var(--sn-inset); color:var(--sn-ink-mute) }
+  .sn-empty{ padding:14px 4px; font:400 15px/1.45 var(--sn-font); color:var(--sn-ink-mute) }
+  /* a toast: the word after an action ("Saved"), floating, gone by itself */
+  .sn-toast{ position:fixed; left:50%; bottom:24px; transform:translate(-50%, 8px); opacity:0; pointer-events:none; z-index:var(--sn-z-toast);
+    background:var(--sn-send); color:var(--sn-on-send); font:500 13.5px var(--sn-font); padding:10px 16px; border-radius:var(--sn-r-pill);
+    box-shadow:var(--sn-shadow); white-space:nowrap; max-width:calc(100vw - 32px); overflow:hidden; text-overflow:ellipsis; transition:opacity .18s, transform .18s }
+  .sn-toast.is-on{ opacity:1; transform:translate(-50%, 0) }
+  /* a tab bar: the sections of an app at the bottom of a phone screen; the page
+     decides when it shows */
+  .sn-tabbar{ display:flex; border-top:1px solid var(--sn-rule); background:var(--sn-bg);
+    padding:4px 4px calc(4px + env(safe-area-inset-bottom)) }
+  .sn-tabbar__i{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 2px;
+    border:0; background:none; color:var(--sn-ink-mute); font:500 11px/1.2 var(--sn-font); cursor:pointer; border-radius:var(--sn-r-sm) }
+  .sn-tabbar__i svg{ width:22px; height:22px }
+  .sn-tabbar__i.is-active{ color:var(--sn-ink) }
+  .sn-tabbar__i:focus-visible{ outline:2px solid var(--sn-ink-mute); outline-offset:-2px }
+  @media (max-width:760px){
+    .sn-page{ padding:16px 16px 48px }
+    .sn-section{ margin-top:24px }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://statio.click/schemas/lead-request.schema.json",
+  "title": "Statio /api/leads request (HMAC proxy path)",
+  "description": "Server-to-server lead ingest from the site's own backend. HMAC-SHA256 of raw body in X-Statio-Signature header. See docs/leads-proxy.md.",
+  "type": "object",
+  "required": ["site_guid", "request_id", "consent"],
+  "properties": {
+    "site_guid": {
+      "type": "string",
+      "pattern": "^st_[A-Za-z0-9_-]{8,32}$"
+    },
+    "request_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "UUID v4. Idempotency key — same value returns the original lead_id with duplicate=true."
+    },
+    "consent": {
+      "const": true,
+      "description": "Must be true. Site is responsible for capturing the consent checkbox."
+    },
+    "name": { "type": "string", "maxLength": 200 },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 254
+    },
+    "phone": { "type": "string", "maxLength": 32 },
+    "message": { "type": "string", "maxLength": 4000 },
+    "source": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 64,
+      "description": "Free label, shown in Leads (e.g. footer_form, pricing_cta)."
+    },
+    "session_token": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Optional. Joins lead to Statio session for full UTM attribution."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Free JSONB context (e.g. {form: 'contact-us', page: '/pricing'})."
+    },
+    "_h": {
+      "type": "string",
+      "maxLength": 256,
+      "description": "Honeypot. Must be empty in legitimate clients. If non-empty, request is silently accepted (200 OK) but no lead stored — bots that auto-fill every input fall through."
+    }
+  },
+  "anyOf": [
+    { "required": ["email"] },
+    { "required": ["phone"] }
+  ],
+  "additionalProperties": false
+}

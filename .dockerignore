@@ -1,0 +1,31 @@
+# Keep image small and credential-free. Anything listed here is NOT copied
+# into the build context even if COPY . /app is used in the Dockerfile.
+
+.env*
+!.env.example
+*.dump
+*.sql.gz
+.git
+.github
+.gitignore
+.dockerignore
+
+# Dev artifacts
+vendor/
+node_modules/
+data/
+logs/
+*.log
+.phpunit.result.cache
+.phpunit.cache
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Not needed to run it.
+phpunit.xml
+Makefile
+CONTRIBUTING.md
+SECURITY.md

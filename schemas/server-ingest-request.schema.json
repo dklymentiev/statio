@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://statio.click/schemas/server-ingest-request.schema.json",
+  "title": "Statio /api/ingest/server request",
+  "description": "Server-to-server event ingest (Shopify / Stripe / Paddle / WooCommerce / custom backend). HMAC-SHA256 of raw body in X-Statio-Signature header.",
+  "type": "object",
+  "required": ["site_guid", "event_type", "bridge_id", "timestamp"],
+  "properties": {
+    "site_guid": {
+      "type": "string",
+      "pattern": "^st_[A-Za-z0-9_-]{8,32}$"
+    },
+    "event_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 64,
+      "description": "e.g. purchase, refund, subscription_renewed."
+    },
+    "bridge_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128,
+      "description": "Caller-supplied unique id for this event (used for replay protection alongside body-sha cache)."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp of the source event. Must be within the configured replay window."
+    },
+    "session_token": {
+      "type": "string",
+      "maxLength": 128,
+      "description": "Optional. If present and matches an active session, joins this server-side event to that session for attribution."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Free JSONB context. Standard keys: order_id, currency, revenue_cents, customer_email_hash. Max 8 KB serialized."
+    }
+  },
+  "additionalProperties": false
+}
